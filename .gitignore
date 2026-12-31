@@ -1,0 +1,15 @@
+node_modules/
+client/node_modules/
+.env
+.env.*
+!.env.example
+bin/
+data/
+uploads/
+media/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.DS_Store
+Thumbs.db

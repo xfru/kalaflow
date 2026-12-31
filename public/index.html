@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KalaFlow — Smart Video Scheduler by inkscod.com</title>
+
+  <!-- PWA Manifest & Native Mobile App Meta -->
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/pwa-192.png" />
+  <meta name="theme-color" content="#F4F8FD" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="KalaFlow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F4F8FD',
+            sidebar: '#FFFFFF',
+            ink: '#1F2328',
+            slate: '#64707D',
+            muted: '#93A0AE',
+            brand: '#7ED321',
+            'brand-dark': '#4E9A06',
+            'brand-soft': '#EBF6DF',
+            gold: '#FFC125',
+            coral: '#FF7B54',
+            sky: '#25B4E8',
+          },
+        },
+      },
+    };
+    if (localStorage.getItem('kalaflow_theme') === 'dark' || localStorage.getItem('autopost_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      const m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', '#10151C');
+    }
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+  <script type="module" crossorigin src="/assets/index-D2vfRGFm.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Cdm5uqOU.css">
+</head>
+<body class="bg-canvas text-ink font-sans antialiased text-[13px] min-h-screen">
+  <div id="root"></div>
+</body>
+</html>
